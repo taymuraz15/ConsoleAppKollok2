@@ -15,7 +15,7 @@ namespace ConsoleAppKollok2
         SUV
     }
 
-    public class Car
+    public class Car : IComparable<Car>
     {
         private static int nextLetterIndex = 0;
         public string Brand { get; set; }
@@ -60,5 +60,32 @@ namespace ConsoleAppKollok2
             return $"Марка: {Brand}, Кузов: {BodyType}, Макс. скорость: {MaxSpeed} км/ч, Мощность: {EnginePower} л.с.";
         }
 
+        private int GetBodyOrder(BodyType body)
+        {
+            switch (body)
+            {
+                case BodyType.Sedan: return 1;
+                case BodyType.Hatchback: return 2;
+                case BodyType.StationWagon: return 3;
+                case BodyType.SUV: return 4;
+                case BodyType.Limousine: return 5;
+                default: return 6;
+            }
+        }
+
+        public int CompareTo(Car other)
+        {
+            if (other == null) return 1;
+
+            int bodyCompare = GetBodyOrder(this.BodyType).CompareTo(GetBodyOrder(other.BodyType));
+            if (bodyCompare != 0)
+                return bodyCompare;
+
+            int powerCompare = this.EnginePower.CompareTo(other.EnginePower);
+            if (powerCompare != 0)
+                return powerCompare;
+
+            return string.Compare(this.Brand, other.Brand, StringComparison.Ordinal);
+        }
     }
 }

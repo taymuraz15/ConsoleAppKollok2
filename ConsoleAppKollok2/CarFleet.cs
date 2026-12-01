@@ -42,6 +42,43 @@ namespace ConsoleAppKollok2
 
             return result;
         }
+
+        public int Count(Func<Car, bool> filter)
+        {
+            int count = 0;
+
+            foreach (Car car in Cars)
+            {
+                if (filter(car))
+                    count++;
+            }
+
+            return count;
+        }
+
+        public void Sort()
+        {
+            Cars.Sort();
+        }
+
+        public void Sort(Comparison<Car> comparison)
+        {
+            if (comparison == null)
+                throw new ArgumentNullException(nameof(comparison));
+
+            Cars.Sort(comparison);
+        }
+
+        public void Sort(IComparer<Car> comparer)
+        {
+            if (comparer == null)
+                throw new ArgumentNullException(nameof(comparer));
+
+            Cars.Sort(comparer);
+        }
+
+
+
     }
 
 }
