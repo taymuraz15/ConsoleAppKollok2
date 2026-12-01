@@ -1,0 +1,64 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleAppKollok2
+{
+    public enum BodyType
+    {
+        Sedan,
+        StationWagon,
+        Hatchback,
+        Limousine,
+        SUV
+    }
+
+    public class Car
+    {
+        private static int nextLetterIndex = 0;
+        public string Brand { get; set; }
+        public int MaxSpeed { get; set; }
+        public int EnginePower { get; set; }
+        public BodyType BodyType { get; set; }
+
+        public Car()
+        {
+            char letter = (char)('A' + (nextLetterIndex % 26));
+            nextLetterIndex++;
+
+            Brand = letter.ToString();
+            MaxSpeed = 180;
+            EnginePower = 120;
+            BodyType = BodyType.Sedan;
+        }
+
+        public Car(string brand, int maxSpeed, int enginePower, BodyType bodyType)
+        {
+            if (string.IsNullOrWhiteSpace(brand))
+                throw new ArgumentException("Марка автомобиля не может быть пустой.");
+            if (maxSpeed <= 0)
+                throw new ArgumentException("Максимальная скорость должна быть положительной.");
+            if (enginePower <= 0)
+                throw new ArgumentException("Мощность двигателя должна быть положительной.");
+
+            Brand = brand;
+            MaxSpeed = maxSpeed;
+            EnginePower = enginePower;
+            BodyType = bodyType;
+        }
+
+        public void Upgrade()
+        {
+            MaxSpeed = (int)Math.Round(MaxSpeed * 1.10);
+            EnginePower = (int)Math.Round(EnginePower * 1.15);
+        }
+
+        public override string ToString()
+        {
+            return $"Марка: {Brand}, Кузов: {BodyType}, Макс. скорость: {MaxSpeed} км/ч, Мощность: {EnginePower} л.с.";
+        }
+
+    }
+}
